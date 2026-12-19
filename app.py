@@ -45,6 +45,7 @@ for _noisy in (
     "langchain", "langchain_core", "langchain_google_genai",
 ):
     logging.getLogger(_noisy).setLevel(logging.ERROR)
+logging.getLogger("asyncio").setLevel(logging.CRITICAL)
 
 
 # ==================================================
