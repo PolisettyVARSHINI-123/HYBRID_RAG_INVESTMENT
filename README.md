@@ -63,7 +63,7 @@ When a user asks a question:
 ## Project Structure
 
 ```text
-Invest_TS_RAG/
+HYBRID_RAG_INVESTMENT/
 │
 ├── data/
 │   └── Invest Telangana Global Summit 2026 Report.pdf
@@ -98,8 +98,8 @@ Invest_TS_RAG/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PolisettyVARSHINI-123/Invest_TS_RAG.git
-cd Invest_TS_RAG
+git clone https://github.com/PolisettyVARSHINI-123/HYBRID_RAG_INVESTMENT.git
+cd HYBRID_RAG_INVESTMENT
 ```
 
 ### 2. Create a Virtual Environment
