@@ -31,14 +31,20 @@ st.set_page_config(
 # 2. LOGGING
 # ==================================================
 
+# Only warnings and errors are printed in the terminal.
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.WARNING,
     format="%(asctime)s | %(levelname)s | %(message)s",
 )
 logger = logging.getLogger(__name__)
 
-logging.getLogger("faiss").setLevel(logging.ERROR)
-logging.getLogger("faiss.loader").setLevel(logging.ERROR)
+# Silence noisy third-party libraries (HTTP requests, Gemini retries, FAISS, etc.)
+for _noisy in (
+    "faiss", "faiss.loader", "httpx", "httpcore", "urllib3",
+    "google_genai", "google.genai", "google.auth", "tenacity",
+    "langchain", "langchain_core", "langchain_google_genai",
+):
+    logging.getLogger(_noisy).setLevel(logging.ERROR)
 
 
 # ==================================================
@@ -356,7 +362,7 @@ rag_error = None
 try:
     retriever = initialise_rag(top_k)
     rag_ready = True
-    logger.info("Hybrid RAG initialised (top_k=%s).", top_k)
+    logger.debug("Hybrid RAG initialised (top_k=%s).", top_k)
 except Exception as error:
     logger.exception("RAG initialisation failed.")
     rag_error = str(error)
